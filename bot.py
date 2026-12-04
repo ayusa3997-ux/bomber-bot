@@ -206,6 +206,11 @@ async def post_init(app):
     adm.set_admin(config.ROOT_ADMIN_ID)
 
 def main():
+    # Fix for Python 3.10+ event loop issue
+    try: asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
+
     app = Application.builder().token(config.BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_help))

@@ -4,8 +4,8 @@ BOT_TOKEN = "YAHAN_APNA_BOT_TOKEN_DALNA"
 ROOT_ADMIN_ID = 123456789  # Yahan apna telegram ID daalna
 
 COMBO_ACCOUNTS = {
-    "fast2sms": ["YAHAN_FAST2SMS_API_KEY_DALNA"],
-    "2factor": ["YAHAN_2FACTOR_API_KEY_DALNA"],
+    "fast2sms": ["VNJvtX9kbXHFArEjhwRktxY3lP7SyhUGImgfiYRs4WPUhsKRuOD7HnJ7AOHTW373kSnd9Wbj0qiUYqko"],
+    "msg91": []
 }
 
 # Time limits (seconds)

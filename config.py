@@ -1,7 +1,10 @@
 # config.py
 
-BOT_TOKEN = "YAHAN_APNA_BOT_TOKEN_DALNA"
-ROOT_ADMIN_ID = 123456789  # Yahan apna telegram ID daalna
+# Tera naya bot token
+BOT_TOKEN = "9103491090:AAEf8_jXtRHPYs2pWgVlX-QGibcotrxGUGs"
+
+# Teri Telegram ID
+ROOT_ADMIN_ID = 6583089303
 
 COMBO_ACCOUNTS = {
     "fast2sms": ["VNJvtX9kbXHFArEjhwRktxY3lP7SyhUGImgfiYRs4WPUhsKRuOD7HnJ7AOHTW373kSnd9Wbj0qiUYqko"],

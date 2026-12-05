@@ -1,12 +1,29 @@
 # bot.py
 import asyncio
 import uuid
+import threading
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from functools import wraps
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 import config
 import admin_system as adm
 from combo_bomber import ComboBomber
+
+# --- Fake Web Server for Render ---
+def run_dummy_server():
+    port = int(os.environ.get("PORT", 8080))
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"Bot is alive!")
+    httpd = HTTPServer(('0.0.0.0', port), Handler)
+    httpd.serve_forever()
+
+threading.Thread(target=run_dummy_server, daemon=True).start()
+# ----------------------------------
 
 combo = ComboBomber(config.COMBO_ACCOUNTS)
 
@@ -205,12 +222,7 @@ async def post_init(app):
     adm.touch(config.ROOT_ADMIN_ID, "root")
     adm.set_admin(config.ROOT_ADMIN_ID)
 
-def main():
-    # Fix for Python 3.10+ event loop issue
-    try: asyncio.get_event_loop()
-    except RuntimeError:
-        asyncio.set_event_loop(asyncio.new_event_loop())
-
+async def main():
     app = Application.builder().token(config.BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_help))
@@ -227,7 +239,8 @@ def main():
     app.add_handler(CommandHandler("listusers", cmd_listusers))
     app.add_handler(CommandHandler("stats", cmd_stats))
     app.add_handler(CommandHandler("broadcast", cmd_broadcast))
-    app.run_polling()
+    
+    await app.run_polling()
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

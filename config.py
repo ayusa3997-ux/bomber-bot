@@ -1,7 +1,7 @@
 # config.py
 
 # Tera naya bot token
-BOT_TOKEN = "9103491090:AAFxoTQ1B0RlFe5L1IM-T7EiMAGb8xyQ4ns"
+BOT_TOKEN = "9103491090:AAHZn921yqXRKAXFzRNqapnGTnZYNmGaXdQ"
 
 # Teri Telegram ID
 ROOT_ADMIN_ID = 6583089303

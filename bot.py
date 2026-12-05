@@ -19,6 +19,8 @@ def run_dummy_server():
             self.send_response(200)
             self.end_headers()
             self.wfile.write(b"Bot is alive!")
+        def log_message(self, format, *args):
+            pass # Keep logs clean
     httpd = HTTPServer(('0.0.0.0', port), Handler)
     httpd.serve_forever()
 
@@ -222,8 +224,14 @@ async def post_init(app):
     adm.touch(config.ROOT_ADMIN_ID, "root")
     adm.set_admin(config.ROOT_ADMIN_ID)
 
-def main():
-    # Yahan synchronous main function hai jo run_polling ko handle karta hai
+if __name__ == "__main__":
+    # Render / Python 3.11 Event Loop Fix
+    try:
+        loop = asyncio.get_event_loop()
+    except RuntimeError:
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+
     app = Application.builder().token(config.BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_help))
@@ -242,6 +250,3 @@ def main():
     app.add_handler(CommandHandler("broadcast", cmd_broadcast))
     
     app.run_polling()
-
-if __name__ == "__main__":
-    main()

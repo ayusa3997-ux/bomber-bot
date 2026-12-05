@@ -11,7 +11,7 @@ import config
 import admin_system as adm
 from combo_bomber import ComboBomber
 
-# --- Fake Web Server for Render ---
+# --- Fake Web Server for Render Port Binding ---
 def run_dummy_server():
     port = int(os.environ.get("PORT", 8080))
     class Handler(BaseHTTPRequestHandler):
@@ -23,7 +23,7 @@ def run_dummy_server():
     httpd.serve_forever()
 
 threading.Thread(target=run_dummy_server, daemon=True).start()
-# ----------------------------------
+# -----------------------------------------------
 
 combo = ComboBomber(config.COMBO_ACCOUNTS)
 
@@ -222,7 +222,8 @@ async def post_init(app):
     adm.touch(config.ROOT_ADMIN_ID, "root")
     adm.set_admin(config.ROOT_ADMIN_ID)
 
-async def main():
+def main():
+    # Yahan synchronous main function hai jo run_polling ko handle karta hai
     app = Application.builder().token(config.BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_help))
@@ -240,7 +241,7 @@ async def main():
     app.add_handler(CommandHandler("stats", cmd_stats))
     app.add_handler(CommandHandler("broadcast", cmd_broadcast))
     
-    await app.run_polling()
+    app.run_polling()
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

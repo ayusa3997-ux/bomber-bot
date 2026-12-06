@@ -20,7 +20,7 @@ def run_dummy_server():
             self.end_headers()
             self.wfile.write(b"Bot is alive!")
         def log_message(self, format, *args):
-            pass # Keep logs clean
+            pass 
     httpd = HTTPServer(('0.0.0.0', port), Handler)
     httpd.serve_forever()
 
@@ -249,4 +249,5 @@ if __name__ == "__main__":
     app.add_handler(CommandHandler("stats", cmd_stats))
     app.add_handler(CommandHandler("broadcast", cmd_broadcast))
     
-    app.run_polling()
+    # drop_pending_updates=True lagaya hai taaki purana conflict clear ho jaye
+    app.run_polling(drop_pending_updates=True)
